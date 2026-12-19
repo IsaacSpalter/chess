@@ -10,6 +10,13 @@ import chess
 import chess.engine
 import chess.pgn
 
+  
+import os
+
+filepath= os.path.dirname(os.path.abspath(__file__))
+os.chdir(filepath) # move your working directory to this file's directory
+
+
 # ---------- constants ---------
 # Define colors
 COLOR_NORMAL = (100, 100, 100)
@@ -157,7 +164,9 @@ New_FEN = ['']
 
 # load stockfish engine
 # This is bloabal to allow button access
-engine = chess.engine.SimpleEngine.popen_uci(r"C:\stockfish-windows-x86-64-avx2\stockfish\stockfish-windows-x86-64-avx2.exe")
+# engine = chess.engine.SimpleEngine.popen_uci(r"C:\stockfish-windows-x86-64-avx2\stockfish\stockfish-windows-x86-64-avx2.exe")
+engine = chess.engine.SimpleEngine.popen_uci(r"C:\Users\isaac\Downloads\stockfish-windows-x86-64-universal\stockfish\stockfish-windows-x86-64-universal.exe")
+
 
 # Reversed Display indication
 is_reversed = BooleanVar()
@@ -427,7 +436,8 @@ def load_images():
 
 def draw_board():
     if is_reversed.get():
-        colors = ["gray75", "white"] # Reversed Colors
+#        colors = ["gray75", "white"] # Reversed Colors
+        colors = ["white", "gray75"] # Normal Colors
         letters = 'HGFEDCBA'
         numbers = '12345678'
     else:
